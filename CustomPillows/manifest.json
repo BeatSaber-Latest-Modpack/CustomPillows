@@ -3,9 +3,9 @@
   "id": "CustomPillows",
   "name": "CustomPillows",
   "author": "Toni Macaroni",
-  "version": "0.0.6",
+  "version": "0.0.6+modpack.1",
   "description": "Give your menu a little spice",
-  "gameVersion": "1.16.1",
+  "gameVersion": "1.47.0",
   "dependsOn": {
     "BSIPA": "^4.2.2",
     "SiraUtil": "^3.1.0",

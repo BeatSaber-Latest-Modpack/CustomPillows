@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using CustomPillows.Helpers;
 using System.Runtime.CompilerServices;
 using CustomPillows.Configuration;
 using CustomPillows.Loaders;

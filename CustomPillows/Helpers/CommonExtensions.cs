@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System.Collections.Generic;
+using System.IO;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -38,6 +39,17 @@ namespace CustomPillows.Helpers
             await sourceStream.ReadAsync(data, 0, data.Length);
 
             return data;
+        }
+
+        public static void ShuffleInPlace<T>(this IList<T> list)
+        {
+            for (int i = list.Count - 1; i > 0; i--)
+            {
+                int j = Random.Range(0, i + 1);
+                T tmp = list[i];
+                list[i] = list[j];
+                list[j] = tmp;
+            }
         }
 
         public static Texture2D CreateTexture(byte[] data, string name)
