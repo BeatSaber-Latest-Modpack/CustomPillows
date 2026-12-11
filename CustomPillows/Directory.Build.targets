@@ -14,6 +14,16 @@
     <ErrorOnMismatchedVersions>False</ErrorOnMismatchedVersions>
   </PropertyGroup>
 
+  <!--The project compiles against the game's own BCL (NoStdLib), but reference resolution swaps the game's mscorlib for the
+      .NET Framework 4.8 one, which has no Span types (error CS0518 on Texture2D.LoadImage). Resolve the framework from the game.-->
+  <Target Name="UseGameFrameworkFolder" AfterTargets="GetReferenceAssemblyPaths" Condition="'$(BeatSaberDir)' != ''">
+    <PropertyGroup>
+      <TargetFrameworkDirectory>$(BeatSaberDir)\Beat Saber_Data\Managed</TargetFrameworkDirectory>
+      <_TargetFrameworkDirectories>$(BeatSaberDir)\Beat Saber_Data\Managed</_TargetFrameworkDirectories>
+      <_FullFrameworkReferenceAssemblyPaths>$(BeatSaberDir)\Beat Saber_Data\Managed</_FullFrameworkReferenceAssemblyPaths>
+    </PropertyGroup>
+  </Target>
+
   <!--Build Targets-->
   <!--Displays a warning if BeatSaberModdingTools.Tasks is not installed.-->
   <Target Name="CheckBSMTInstalled" AfterTargets="BeforeBuild" Condition="'$(BSMTTaskAssembly)' == ''">
