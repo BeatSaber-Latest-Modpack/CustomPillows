@@ -214,6 +214,7 @@
     <None Include="CustomPillows.csproj.user" Condition="Exists('CustomPillows.csproj.user')" />
     <EmbeddedResource Include="Resources\pillows" />
     <EmbeddedResource Include="Resources\blahaj" />
+    <EmbeddedResource Include="Resources\pillowshaders" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="BeatSaberModdingTools.Tasks">
