@@ -27,7 +27,7 @@ namespace CustomPillows.Loaders
             _logger = logger;
 
             _imageDirectory = new DirectoryInfo(Path.Combine(UnityGame.UserDataPath, Plugin.Name, "Images"));
-            _imageDirectory.Create();
+            _imageDirectory.CreateWithDefaults();
 
             Images = new Dictionary<string, Texture2D>();
         }

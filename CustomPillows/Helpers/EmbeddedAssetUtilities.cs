@@ -1,4 +1,6 @@
-﻿using System.Reflection;
+﻿using System.IO;
+using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 using SiraUtil.Tools;
 using UnityEngine;
@@ -29,6 +31,22 @@ namespace CustomPillows.Helpers
             result.Success = true;
 
             return result;
+        }
+
+        public static void CreateWithDefaults(this DirectoryInfo directory)
+        {
+            directory.Create();
+            if (directory.EnumerateFiles().Any()) return;
+
+            var assembly = Assembly.GetExecutingAssembly();
+            var prefix = $"{Plugin.Name}.Defaults.{directory.Name}.";
+
+            foreach (var name in assembly.GetManifestResourceNames().Where(x => x.StartsWith(prefix)))
+            {
+                using var source = assembly.GetManifestResourceStream(name);
+                using var target = File.Create(Path.Combine(directory.FullName, name.Substring(prefix.Length)));
+                source.CopyTo(target);
+            }
         }
 
         public struct ReadDataResult

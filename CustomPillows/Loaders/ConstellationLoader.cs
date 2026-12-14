@@ -19,7 +19,7 @@ namespace CustomPillows.Loaders
         {
             Constellations = new Dictionary<string, Constellation>();
             _constellationDirectory = new DirectoryInfo(Path.Combine(UnityGame.UserDataPath, Plugin.Name, "Constellations"));
-            _constellationDirectory.Create();
+            _constellationDirectory.CreateWithDefaults();
         }
 
         public async Task LoadAsync()

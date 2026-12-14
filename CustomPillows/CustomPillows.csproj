@@ -214,6 +214,12 @@
     <EmbeddedResource Include="Resources\pillows" />
     <EmbeddedResource Include="Resources\blahaj" />
     <EmbeddedResource Include="Resources\pillowshaders" />
+    <EmbeddedResource Include="Resources\Constellations\*">
+      <LogicalName>CustomPillows.Defaults.Constellations.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Images\*">
+      <LogicalName>CustomPillows.Defaults.Images.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="BeatSaberModdingTools.Tasks">
